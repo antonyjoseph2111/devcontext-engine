@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevContext Engine</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">DC</span>
+          <div>
+            <strong>DevContext</strong>
+            <small>Project memory engine</small>
+          </div>
+        </div>
+
+        <img
+          class="memory-image"
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80"
+          alt="Code editor on a developer workstation"
+        />
+
+        <form id="project-form" class="panel">
+          <h2>Create project</h2>
+          <label>
+            Name
+            <input id="project-name" name="name" value="Current Workspace" required />
+          </label>
+          <label>
+            Root path
+            <input id="project-root" name="root_path" placeholder="C:\path\to\repo" required />
+          </label>
+          <button type="submit">Create memory</button>
+        </form>
+
+        <section class="panel">
+          <h2>Projects</h2>
+          <div id="projects" class="project-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Persistent coding memory</p>
+            <h1>Ask from the project’s actual mental model.</h1>
+          </div>
+          <button id="ingest-button" type="button">Ingest codebase</button>
+        </header>
+
+        <section class="query-surface">
+          <form id="query-form">
+            <label for="query">Developer request</label>
+            <div class="query-row">
+              <input id="query" name="query" value="add refresh tokens" required />
+              <button type="submit">Build context</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="grid">
+          <article class="panel large">
+            <div class="section-title">
+              <h2>Context pack</h2>
+              <span id="intent-pill" class="pill">waiting</span>
+            </div>
+            <p id="summary" class="summary">Create or select a project, ingest it, then ask what you want to build.</p>
+            <pre id="brief" class="brief"></pre>
+          </article>
+
+          <article class="panel">
+            <h2>Decision memory</h2>
+            <form id="decision-form" class="decision-form">
+              <input id="decision-title" placeholder="Decision title" required />
+              <textarea id="decision-reason" placeholder="Reason and tradeoffs" required></textarea>
+              <button type="submit">Log decision</button>
+            </form>
+            <div id="decisions" class="stack"></div>
+          </article>
+        </section>
+
+        <section class="grid three">
+          <article class="panel">
+            <h2>Relevant files</h2>
+            <div id="files" class="stack"></div>
+          </article>
+          <article class="panel">
+            <h2>Entities</h2>
+            <div id="entities" class="stack"></div>
+          </article>
+          <article class="panel">
+            <h2>Memory events</h2>
+            <div id="events" class="stack"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
