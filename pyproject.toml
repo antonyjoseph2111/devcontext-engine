@@ -29,6 +29,12 @@ classifiers = [
   "Topic :: Software Development"
 ]
 
+[project.urls]
+Homepage = "https://github.com/antonyjoseph2111/devcontext-engine"
+Documentation = "https://github.com/antonyjoseph2111/devcontext-engine/tree/main/docs"
+Repository = "https://github.com/antonyjoseph2111/devcontext-engine"
+Issues = "https://github.com/antonyjoseph2111/devcontext-engine/issues"
+
 [project.optional-dependencies]
 watch = ["watchdog>=4.0"]
 dev = ["httpx>=0.27"]

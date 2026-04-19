@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem in DevContext Engine.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make DevContext Engine better.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+      placeholder: The ingestion step failed when...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include commands, file examples, or API requests.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Python version
+      placeholder: "3.11, 3.12, or 3.13"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or traceback
+      render: text

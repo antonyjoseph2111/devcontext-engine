@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: DevContext Engine
+message: "If DevContext Engine helps your research or developer tooling work, please cite it."
+type: software
+authors:
+  - family-names: Joseph
+    given-names: Antony
+repository-code: "https://github.com/antonyjoseph2111/devcontext-engine"
+license: MIT
+version: 0.1.0
+date-released: "2026-04-20"
+keywords:
+  - AI coding agents
+  - developer tools
+  - project memory
+  - knowledge graph
+  - retrieval augmented generation

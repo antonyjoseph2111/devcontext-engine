@@ -1,32 +1,67 @@
-# DevContext Engine
+<p align="center">
+  <img src="docs/assets/devcontext-banner.svg" alt="DevContext Engine - persistent AI memory for coding agents" width="100%">
+</p>
 
-DevContext Engine is a local-first persistent memory layer for AI coding tools. It ingests a codebase, extracts a structured project model, stores architecture decisions, tracks memory changes over time, and returns compact context packs that help an assistant work with the project like a teammate.
+<h1 align="center">DevContext Engine</h1>
 
-Most AI coding tools remember chat. DevContext remembers the project.
+<p align="center">
+  <strong>Persistent developer-aware memory for AI coding agents.</strong>
+  <br>
+  Build a living project knowledge graph, decision log, and context retrieval layer for real codebases.
+</p>
 
-## Highlights
+<p align="center">
+  <a href="https://github.com/antonyjoseph2111/devcontext-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/antonyjoseph2111/devcontext-engine/ci.yml?branch=main&label=tests"></a>
+  <a href="https://github.com/antonyjoseph2111/devcontext-engine/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/antonyjoseph2111/devcontext-engine"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-2f7d57">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-ready-009688">
+  <img alt="Local first" src="https://img.shields.io/badge/local--first-SQLite-c18b2c">
+  <img alt="AI agents" src="https://img.shields.io/badge/AI%20agents-memory-c95845">
+</p>
 
-- Persistent project memory backed by SQLite.
-- Knowledge graph entities for modules, functions, classes, API routes, dependencies, features, tests, and data models.
-- Relationship graph for containment, dependencies, implementation links, and related entities.
-- Decision memory that captures why choices were made, not only what exists.
-- Hybrid retrieval that combines lexical matching, semantic-style expansion, graph context, decision context, and recent memory events.
-- Memory diff events when files add or remove remembered entities.
-- Python parser with FastAPI route detection.
-- TypeScript and JavaScript parser with imports, functions, classes, and route hints.
-- FastAPI backend, CLI, and local dashboard.
-- Onboarding brief generation for new developers.
-- Polling watcher for continuous local memory updates.
+<p align="center">
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#why-devcontext">Why DevContext?</a> |
+  <a href="#features">Features</a> |
+  <a href="docs/API.md">API</a> |
+  <a href="docs/ARCHITECTURE.md">Architecture</a> |
+  <a href="docs/USAGE.md">Usage Guide</a>
+</p>
 
-## Demo Flow
+> Most AI coding tools remember chat history. DevContext remembers the project.
 
-1. Create a project memory record.
-2. Ingest a codebase.
-3. Log a decision such as "Use JWT for authentication."
-4. Ask "add refresh tokens."
-5. DevContext returns the relevant auth files, entities, decisions, warnings, and a prompt-ready memory brief.
+DevContext Engine is an open-source, local-first memory system for AI coding assistants, coding agents, and developer tools. It ingests a repository, extracts structured code intelligence, stores architecture decisions, tracks memory changes, and returns compact context packs that can be injected into LLM prompts.
 
-## Installation
+Use it when you want an AI assistant that understands project structure, code ownership, design decisions, API routes, dependencies, and the reasons behind previous choices.
+
+## Why DevContext?
+
+AI coding tools often fail because they retrieve raw files without understanding the project. DevContext gives them a durable project memory:
+
+| Problem | DevContext Answer |
+| --- | --- |
+| The assistant forgets architecture choices | Decision memory records reasons, alternatives, and status |
+| RAG dumps too much code into prompts | Context packs rank only high-signal entities, files, and decisions |
+| Codebase search has no structure | Knowledge graph entities and relationships model the project |
+| Project assumptions become stale | Memory diff events track added and removed entities |
+| New developers need context fast | Onboarding briefs explain features, routes, files, and decisions |
+
+## Features
+
+- **AI coding agent memory** for local and self-hosted developer workflows.
+- **Project knowledge graph** for modules, functions, classes, API routes, dependencies, features, tests, and data models.
+- **Architecture decision records** that capture why decisions were made.
+- **Hybrid context retrieval** with intent detection, lexical search, synonym expansion, graph context, and decision ranking.
+- **Memory layers** for short-term events, mid-term active work, and long-term decisions.
+- **Memory diffing** that detects remembered entities added or removed after code changes.
+- **FastAPI backend** with clean API routes for integrations.
+- **Local dashboard** for project creation, ingestion, querying, and decision logging.
+- **CLI workflow** for terminal-first developers.
+- **Python parser** with FastAPI route detection.
+- **TypeScript and JavaScript parser** with imports, functions, classes, and route hints.
+- **SQLite persistence** with no external database required.
+
+## Quick Start
 
 Clone the repository:
 
@@ -42,19 +77,13 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project:
+Install:
 
 ```powershell
 python -m pip install -e .
 ```
 
-For development helpers:
-
-```powershell
-python -m pip install -e ".[dev]"
-```
-
-## Run The Dashboard
+Run the dashboard:
 
 ```powershell
 python -m uvicorn devcontext.app.main:app --reload
@@ -66,38 +95,18 @@ Open:
 http://127.0.0.1:8000
 ```
 
-The dashboard lets you:
+## Five-Minute Demo
 
-- Create or select a project memory.
-- Ingest a project root.
-- Ask for a context pack.
-- Log decisions.
-- Inspect relevant files, entities, decisions, and events.
-
-## CLI Usage
-
-Create a memory project:
+Create memory for a project:
 
 ```powershell
-python -m devcontext.cli create "My Project" "C:\path\to\project"
+python -m devcontext.cli create "Demo API" "C:\path\to\project"
 ```
 
-List projects:
-
-```powershell
-python -m devcontext.cli projects
-```
-
-Ingest code:
+Ingest the codebase:
 
 ```powershell
 python -m devcontext.cli ingest <project-id>
-```
-
-Force a full re-ingest:
-
-```powershell
-python -m devcontext.cli ingest <project-id> --force
 ```
 
 Log a decision:
@@ -106,51 +115,58 @@ Log a decision:
 python -m devcontext.cli decision <project-id> "Use JWT for authentication" "Stateless tokens fit the API design." --alternative "server sessions" --related "Auth System"
 ```
 
-Query memory:
+Ask for context:
 
 ```powershell
 python -m devcontext.cli query <project-id> "add refresh tokens"
 ```
 
-Generate onboarding docs:
+DevContext returns relevant files, related entities, architecture decisions, warnings, memory layers, and a prompt-ready brief.
 
-```powershell
-python -m devcontext.cli onboarding <project-id>
+## Example Context Pack
+
+```json
+{
+  "intent": "modify_authentication",
+  "summary": "Intent looks like modify authentication. Most relevant file: auth.py.",
+  "relevant_files": [
+    {
+      "path": "auth.py",
+      "score": 12.4,
+      "reason": "matched auth, jwt, token; contains POST /auth/login"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Use JWT for authentication",
+      "reason": "Stateless tokens fit the API design.",
+      "status": "active"
+    }
+  ],
+  "warnings": [],
+  "prompt_brief": "DevContext memory brief..."
+}
 ```
 
-Continuously watch for changes:
+## CLI Commands
 
 ```powershell
+python -m devcontext.cli projects
+python -m devcontext.cli ingest <project-id> --force
+python -m devcontext.cli query <project-id> "where is auth implemented?"
+python -m devcontext.cli onboarding <project-id>
 python -m devcontext.cli watch <project-id> --interval 3
 ```
 
 ## API Usage
 
-Health check:
+Start the server:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
+python -m uvicorn devcontext.app.main:app --reload
 ```
 
-Create a project:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/projects `
-  -Method Post `
-  -ContentType "application/json" `
-  -Body '{"name":"Demo","root_path":"C:\\path\\to\\repo"}'
-```
-
-Ingest:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/projects/<project-id>/ingest `
-  -Method Post `
-  -ContentType "application/json" `
-  -Body '{"force":false}'
-```
-
-Query:
+Query memory:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/projects/<project-id>/query `
@@ -159,64 +175,67 @@ Invoke-RestMethod http://127.0.0.1:8000/api/projects/<project-id>/query `
   -Body '{"query":"add refresh tokens","max_context_items":12}'
 ```
 
-See [docs/API.md](docs/API.md) for the route reference.
-
-## Memory Model
-
-DevContext stores memory in layers:
-
-- Short-term: recent memory events and current changes.
-- Mid-term: active features, files, and implementation surfaces.
-- Long-term: architecture decisions, stable project structure, and repeated patterns.
-
-The context pack returned by `/query` includes:
-
-- intent
-- summary
-- relevant files
-- entities
-- relationships
-- decisions
-- warnings
-- memory layers
-- prompt brief
-
-## Data Storage
-
-By default, memory is stored at:
-
-```txt
-.devcontext/devcontext.sqlite3
-```
-
-Override it with:
-
-```powershell
-$env:DEVCONTEXT_DB_PATH = "C:\path\to\devcontext.sqlite3"
-```
-
-Runtime memory files are intentionally ignored by git.
-
-## Tests
-
-```powershell
-python -m unittest discover -s tests -v
-python -m compileall devcontext tests
-```
+See [docs/API.md](docs/API.md) for the full route reference.
 
 ## Architecture
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+```mermaid
+flowchart TD
+    A["Project files"] --> B["Ingestion engine"]
+    B --> C["Python and JS/TS parsers"]
+    C --> D["Entities and relationships"]
+    D --> E["SQLite memory store"]
+    F["Decision logger"] --> E
+    E --> G["Hybrid retrieval engine"]
+    H["User request"] --> G
+    G --> I["Context pack"]
+    I --> J["AI coding assistant"]
+```
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+## What Makes It Different?
+
+DevContext is not just a vector search wrapper. It combines:
+
+- structured code understanding
+- decision memory
+- graph relationships
+- retrieval ranking
+- stale-memory detection
+- onboarding generation
+
+That makes it useful for AI coding assistants, autonomous software agents, repo analysis tools, internal developer platforms, and research prototypes around persistent LLM memory.
 
 ## Roadmap
 
-- Chroma adapter for real embedding search.
+- Chroma adapter for production embedding search.
 - Neo4j adapter for larger graph workloads.
 - Tree-sitter parsers for broader language support.
 - Git branch-aware memory.
-- Commit hook or GitHub Action that updates memory after changes.
+- Commit hooks and GitHub Actions that update memory after changes.
 - Decision conflict detection with developer confirmation.
 - Authentication for shared team deployments.
+
+## Keywords
+
+AI coding assistant memory, coding agent memory, developer tools, codebase intelligence, local-first RAG, project knowledge graph, LLM memory, architecture decision records, semantic code search, FastAPI developer tool, SQLite knowledge graph, autonomous coding agents.
+
+## Contributing
+
+Contributions are welcome. Good first areas:
+
+- add parser coverage for more languages
+- improve relationship extraction
+- add Chroma or Neo4j adapters
+- improve the dashboard
+- add screenshots and demo recordings
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Support
+
+If this project is useful, starring the repo helps more developers find it.
 
 ## License
 

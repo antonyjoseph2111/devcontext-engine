@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage guide
+    url: https://github.com/antonyjoseph2111/devcontext-engine/blob/main/docs/USAGE.md
+    about: Start here if you need setup or workflow help.
+  - name: API reference
+    url: https://github.com/antonyjoseph2111/devcontext-engine/blob/main/docs/API.md
+    about: Route details for integrations.
